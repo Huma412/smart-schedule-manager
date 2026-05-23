@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign Up</title>
+<style>
+  body { background: #121212; color: white; font-family: 'Poppins', sans-serif; }
+  .signup-box { max-width: 400px; margin: 100px auto; padding: 20px; background: #1a1a1a; border-radius: 10px; }
+  input, button { width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; border-radius: 5px; border: none; }
+  button { background: #ffcc00; cursor: pointer; }
+  button:hover { background: #ffaa00; }
+</style>
+</head>
+<body>
+
+<div class="signup-box">
+  <h2>Sign Up</h2>
+  <input type="text" id="first-name" placeholder="First Name" required />
+  <input type="text" id="last-name" placeholder="Last Name" required />
+  <input type="text" id="username" placeholder="Username" required />
+  <input type="date" id="dob" required />
+  <input type="password" id="password" placeholder="Password" required />
+  <input type="password" id="confirm-password" placeholder="Confirm Password" required />
+  <button onclick="handleSignup()">Sign Up</button>
+</div>
+
+<script>
+async function handleSignup() {
+  // Gather inputs
+  const firstName = document.getElementById('first-name').value.trim();
+  const lastName = document.getElementById('last-name').value.trim();
+  const username = document.getElementById('username').value.trim();
+  const dob = document.getElementById('dob').value;
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
+
+  // Basic validation
+  if (password !== confirmPassword) {
+    alert("Passwords do not match");
+    return;
+  }
+
+  // Prepare data to send
+  const formData = new FormData();
+  formData.append('first_name', firstName);
+  formData.append('last_name', lastName);
+  formData.append('username', username);
+  formData.append('dob', dob);
+  formData.append('password', password);
+
+  try {
+    const response = await fetch('signup.php', {
+      method: 'POST',
+      body: formData
+    });
+    const result = await response.json();
+    if (result.success) {
+      alert('Signup successful! Redirecting to login...');
+      window.location.href = 'login.html';
+    } else {
+      alert('Error: ' + result.message);
+    }
+  } catch (err) {
+    alert('Network error or server error');
+    console.error(err);
+  }
+}
+</script>
+
+</body>
+</html>

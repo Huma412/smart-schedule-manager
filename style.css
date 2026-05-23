@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  body {
+    background-color: #f4f7fb;
+    color: #333;
+  }
+  
+  header {
+    background-color: #3366ff;
+    color: white;
+    padding: 1rem 2rem;
+  }
+  
+  .logo {
+    display: inline;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .nav-links {
+    display: inline;
+    float: right;
+    list-style: none;
+  }
+  
+  .nav-links li {
+    display: inline;
+    margin-left: 20px;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    background-color: white;
+    border-radius: 15px;
+    margin: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .profile-img {
+    border-radius: 50%;
+    margin-right: 2rem;
+    width: 150px;
+    height: 150px;
+  }
+  
+  .profile-info {
+    max-width: 600px;
+  }
+  
+  .profile-info h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .profile-info h3 {
+    color: #666;
+    margin-bottom: 1rem;
+  }
+  
+  .profile-info .buttons button {
+    margin-right: 1rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #3366ff;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .interests {
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .interests h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+  
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 280px;
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #e6e6e6;
+    margin-top: 2rem;
+  }
+  

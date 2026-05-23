@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Schedule Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: white;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #1a1a1a;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffcc00;
+            position: absolute;
+            left: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .login-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            text-align: center;
+        }
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .login-box button {
+            background: #ffcc00;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            width: 100%;
+        }
+        .login-box button:hover {
+            background: #ffaa00;
+        }
+        .footer {
+            background: #1a1a1a;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .footer a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #ffcc00;
+        }
+        .footer p {
+            margin-top: 20px;
+            color: #ffcc00;
+        }
+          .signup{
+            color:#ffcc00;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .signup a:hover{
+            color:#ffaa00;
+        }
+        .signup pre{
+            margin: 10px 0px;
+        }
+    </style>
+</head>
+<script>
+    async function handleLogin() {
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!username || !password) {
+            alert("Please fill in all fields");
+            return;
+        }
+
+        const spinner = document.getElementById('spinner');
+        spinner.style.display = 'block';
+
+        const formData = new FormData();
+        formData.append('username', username);
+        formData.append('password', password);
+
+        try {
+            const response = await fetch('login.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            spinner.style.display = 'none';
+
+            if (result.status === 'success') {
+                alert("Login successful!");
+                // Redirect to dashboard or main page
+                window.location.href = 'dashboard.html'; // <- change this if needed
+            } else {
+                alert(result.message || 'Login failed');
+            }
+        } catch (error) {
+            spinner.style.display = 'none';
+            console.error("Login error:", error);
+            alert("Something went wrong during login.");
+        }
+    }
+</script>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Smart Schedule Manager</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+    
+    <div class="login-container">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Username" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button onclick="handleLogin()">Login</button>
+      <pre>Don't have an account?<a href="signup.html" class="signup"> Sign Up</a></pre>
+      <div class="spinner" id="spinner"><div></div></div>
+    </div>
+  </div>
+    
+    <div class="footer">
+        <div>
+            <a href="index.html">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
+        <p>All Rights Reserved © Huma Sehar</p>
+    </div>
+</body>
+
+</html>

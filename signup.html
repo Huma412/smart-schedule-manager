@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up - Smart Schedule Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: white;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #1a1a1a;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            justify-content: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffcc00;
+            position: absolute;
+            left: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .signup-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            text-align: center;
+            width: 700px;
+        }
+        .signup-box h2 {
+            margin-bottom: 20px;
+        }
+        .signup-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            background-color: #333;
+            color: white;
+        }
+        .signup-box input::placeholder {
+            color: #aaa;
+        }
+        .signup-box button {
+            background: #ffcc00;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            width: 100%;
+        }
+        .signup-box button:hover {
+            background: #ffaa00;
+        }
+        .spinner {
+            display: none;
+            margin-top: 10px;
+        }
+        .spinner div {
+            border: 4px solid #ffcc00;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .footer {
+            background: #1a1a1a;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .footer a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .footer a:hover {
+            color: #ffcc00;
+        }
+        .footer p {
+            margin-top: 20px;
+            color: #ffcc00;
+            font-size: 16px;
+        }
+          .login{
+            color:#ffcc00;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .login a:hover{
+            color:#ffaa00;
+        }
+        .login pre{
+            margin: 10px 0px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Smart Schedule Manager</div>
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Features</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="signup-container">
+        <div class="signup-box">
+            <h2>Sign Up</h2>
+            <input type="text" id="first-name" placeholder="First Name" required />
+            <input type="text" id="last-name" placeholder="Last Name" required />
+            <input type="text" id="signup-username" placeholder="Username" required />
+            <input type="date" id="dob" required />
+            <input type="password" id="signup-password" placeholder="Password" required />
+            <input type="password" id="confirm-password" placeholder="Confirm Password" required />
+            <button onclick="handleSignup()">Sign Up</button>
+            <pre>Already have an account?<a href="login.html" class="login"> Log In</a></pre>
+            <div class="spinner" id="spinner"><div></div></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>
+            <a href="index.html">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
+        <p>All Rights Reserved © Huma Sehar</p>
+    </div>
+
+    <script>
+        async function handleSignup() {
+            const spinner = document.getElementById('spinner');
+            const firstName = document.getElementById('first-name').value.trim();
+            const lastName = document.getElementById('last-name').value.trim();
+            const username = document.getElementById('signup-username').value.trim();
+            const dob = document.getElementById('dob').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            // Optional: Add more validation here (empty fields, email format, etc.)
+
+            spinner.style.display = 'block';  // Show spinner
+
+            const formData = new FormData();
+            formData.append("first_name", firstName);
+            formData.append("last_name", lastName);
+            formData.append("username", username);
+            formData.append("dob", dob);
+            formData.append("password", password);
+
+            try {
+                const response = await fetch("signup.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                spinner.style.display = 'none';  // Hide spinner
+
+                if (result.success) {
+                    alert("Signup successful!");
+                    window.location.href = "login.html";
+                } else {
+                    alert("Error: " + result.message);
+                }
+            } catch (error) {
+                spinner.style.display = 'none';  // Hide spinner
+                console.error("Signup failed:", error);
+                alert("Signup failed. Check console.");
+            }
+        }
+    </script>
+</body>
+</html>
